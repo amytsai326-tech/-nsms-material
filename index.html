@@ -1,7 +1,8 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c4yN2a2s5qfLe0Jg71z4UwqZDWRlf9KkiBO2Df+1CyE='; style-src 'sha256-XYVa5ZUd70WFS90M3UeuQy4YKo7r82rnEGlujo8FVw4='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XjAxC8Gf5p43qLAGAA2ee7L5ZIYSWlirtCdYjc7S0a0='; style-src 'sha256-/8k1BcFTsPPmRE0Pa0M5Rz/MhSNxZCa5REOkueJH1JY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#282344;font:15px/1.6 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:22px}header{background:#272344;color:#fff4da;border-bottom:5px solid #ffbe53}header>div,.row,nav,.item,.tag{display:flex;align-items:center;gap:12px}header>div,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px)}header small{color:#ffd270;letter-spacing:3px}header img{width:49px;image-rendering:pixelated}button,input{font:inherit;padding:9px 14px;border:1px solid #d7d2cc;color:inherit;background:white;border-radius:11px}button,summary{cursor:pointer;font-weight:650}button:hover{border-color:#6459a2}button[aria-pressed=true]{background:#39335c;color:white}nav{flex-wrap:wrap;gap:7px;margin-bottom:14px}#q{flex:1;min-width:210px}#switch{margin-left:auto}#switch button{border:0;background:transparent;border-radius:0;color:#756e80}#switch [aria-pressed=true]{color:#282344;border-bottom:3px solid #de7436}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;align-items:start}article,aside{border:1px solid #e5ddcf;background:#fffefa;padding:18px;border-radius:17px;box-shadow:0 3px #ece5d9}aside{background:#e3f3ec;margin:14px 0 22px;color:#185849}small,footer{font-size:13px;color:#696477}h3{font-size:19px}img{object-fit:contain;width:36px;height:36px;image-rendering:pixelated}.item{padding:10px 0;border-top:1px dashed #ded9cd;margin-top:9px;line-height:1.45}.item div{flex:1}a{color:#504397;text-underline-offset:3px}b{font-size:16px}.chip{font-size:13px;padding:3px 9px;background:#d8f4ea;color:#12634e;border-radius:9px}.warn{color:#944810;background:#ffedce}.qty{width:96px;padding:5px 7px}strong{color:#ae4821}progress{width:100%;height:9px;accent-color:#219471}footer{margin:26px 0}summary{padding:7px 0}#counts{margin:0 0 12px}h2{font-size:21px}details p{padding:3px 0}label{white-space:nowrap}input[type=checkbox]{accent-color:#39335c} @media(max-width:650px){main,header>div{padding:14px}#q{flex-basis:100%}#switch{margin:0}nav button{padding:7px 10px}header img{width:34px}header .tag{gap:2px}header .tag img:first-child{display:none}}
 #targets:empty{display:none}#targets button{font-size:14px;padding:5px 9px;border-radius:20px}#targets [aria-pressed=true]{background:#167060}#targets img{width:22px;height:22px;vertical-align:middle;margin-right:5px}.use{color:#785024;font-size:14px;font-weight:650}.row>div,.item>div{min-width:0}.item>small{white-space:nowrap}.location{border-top:1px dashed #e5ddcf;padding:9px 0}article h3{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,323px),1fr))}#grid>article:only-child{grid-column:1/-1;max-width:660px;width:100%}.location small{display:block}.chip{white-space:nowrap}.qty{width:86px}aside p{margin-top:5px}#counts small{text-align:right}header img{flex-shrink:0}@media(max-width:520px){h1{font-size:21px}header .tag img{width:28px}#filters button{font-size:14px;padding:7px 9px}#counts h2{font-size:18px}}
+@media(max-width:520px){#switch{display:flex;width:100%}#switch button{flex:1;padding:9px 2px;font-size:14px}.item small b{font-size:13px}}
 </style>
 <header><div><section><small>裝備與打王材料地圖</small><h1>春光私服普龍宮</h1></section><div class="tag" id="art"></div></div></header>
 <main><nav id="filters"></nav><nav><input id="q" type="search" placeholder="搜尋王名、材料、怪物或地圖 ID" aria-label="搜尋"><label><input type="checkbox" id="need">只看尚缺</label><div id="switch"></div></nav>
@@ -17,7 +18,7 @@ try{JSON.parse(localStorage.nsmsMaterialStockV1||'[]').forEach((v,i)=>{if(i<D.le
 const norm=v=>String(v).toLowerCase().replaceAll('台','臺').replace(/\s/g,'').replaceAll('蔘','參').replaceAll('兇','凶')
 const item=j=>link('items',j<2?0:D[j][2],D[j][0]),mob=m=>link('mobs',m[0],m[1])
 function btn(label,val,cur,fn){return '<button aria-pressed="'+(val===cur)+'" data-action="'+fn+'" data-value="'+val+'">'+label+'</button>'}
-function choose(t){tab=t;target=-1;$('q').value='';mode=t>=4?1:0;render()}
+function choose(t){tab=t;target=-1;$('q').value='';mode=mode===2&&t!==6?2:t>=4?1:0;render()}
 function selectGoal(t){target=t;$('q').value='';render()}
 function view(t){mode=t;render()}
 function uses(j){
@@ -82,10 +83,10 @@ function render(){
  $('q').placeholder=tab===6?'搜尋二階材料或裝備':'搜尋王名、材料、怪物或地圖 ID'
  document.querySelector('footer').hidden=tab===6
  if(tab===6)return renderTier()
- $('switch').innerHTML=['推薦地圖','材料庫存'].map((v,i)=>btn(v,i,mode,'view')).join('')
+ $('switch').innerHTML=['推薦地圖','材料庫存','單刷地圖'].map((v,i)=>btn(v,i,mode,'view')).join('')
  $('targets').innerHTML=tab<4?'':btn('全部',-1,target,'selectGoal')+goals.map(([name,n,j,t,w],i)=>tab===t?btn(img(j)+name+(w?' ?':''),i,target,'selectGoal'):'').join('')
  const q=norm($('q').value),match=(...args)=>args.some(v=>norm(v).includes(q))
- let maps={},cards=[],missing=[]; const chosen=new Map(), verified=new Set()
+ let maps={},cards=[],missing=[],solo=[]; const chosen=new Map(), verified=new Set()
  D.forEach(([name,icon,id,ms],j)=>{
   let goalsHere=uses(j)
   if(!goalsHere.length)return
@@ -97,17 +98,23 @@ function render(){
   const note=goalsHere.map(([title,n,x,t,w])=>(t===5?'自動':'')+title+' × '+num(n)+(w?'（待確認）':'')).join('、')
   const use='<div class="use">'+note+'</div>',title='<div class="tag">'+img(j)+'<b>'+item(j)+'</b></div>'
   const suffix=pending?'待確認':left?'缺 '+num(left):'已備齊'
+  const spots=ms.flatMap(m=>m[3].map(([place,key,area,n,alt])=>({place,key,area,n:Number(n),alt,m})))
+    .sort((a,b)=>Number(a.m[2])-Number(b.m[2])||b.n-a.n)
+  const top=spots[0]
+  const hint=key=>!top||top.key===key?'':'<br><small>單刷推薦　<b>'+esc(top.place)+(top.alt?' †':'')+'</b> × '+top.n+'</small>'
+  const spot=r=>'<div class="location"><b>'+esc(r.place)+(r.alt?' †':'')+'</b><small>'+r.area+' · '+r.key+'</small>'+mob(r.m)+' × '+r.n+(r.m[2]?' · 待確認':'')+'</div>'
+  if(top&&mode===2)solo.push({n:top.n,html:'<article>'+title+use+'<strong>'+suffix+'</strong>'+spot(top)+(spots.length>1?'<details><summary>其他地圖（'+(spots.length-1)+'）</summary>'+spots.slice(1).map(spot).join('')+'</details>':'')+'</article>'})
   for(const m of ms)for(const [place,key,area,n,alt] of m[3]){
    if(found&&q&&!match(name,id,m[0],m[1],place,key,area)&&ms.some(a=>match(a[0],a[1])||a[3].some(([p,k,r])=>match(p,k,r))))continue
    const o=maps[key]??={place,key,area,alt,rows:[],score:0,count:0,unique:false}
    const warn=m[2]||pending
    if(!warn)verified.add(j)
-   o.rows.push({j,m,n:+n,warn,html:'<div class="item">'+img(j)+'<div><b>'+item(j)+'</b>'+use+'<small>'+mob(m)+' × '+n+(warn?' · 待確認':'')+'</small></div><small>'+suffix+'</small></div>'})
+   o.rows.push({j,m,n:+n,warn,html:'<div class="item">'+img(j)+'<div><b>'+item(j)+'</b>'+use+'<small>'+mob(m)+' × '+n+(warn?' · 待確認':'')+'</small>'+hint(key)+'</div><small>'+suffix+'</small></div>'})
   }
   if(!ms.length)missing.push(title+use)
   cards.push(()=>{
    const r=chosen.get(j)
-   const details=r?'<div class="location"><b>'+esc(r.place)+(r.alt?' †':'')+'</b><small>'+r.area+' · '+r.key+'</small>'+mob(r.m)+' × '+r.n+(r.warn?' · 待確認':'')+'</div>':''
+   const details=r?spot(r)+hint(r.key):''
    return '<article>'+title+use+(pending?'<p>下方為相似材料的候選地圖，暫不扣庫存。</p>':'<div class="row"><label>持有 <input class="qty" aria-label="'+name+'持有量" type="number" min="0" value="'+stock[j]+'" data-stock="'+j+'"></label><small>需求 '+num(amount)+'</small></div><progress max="'+amount+'" value="'+stock[j]+'"></progress><strong>'+suffix+'</strong>')+(details||'<p>未查到掉落地圖</p>')+'</article>'
   })
  })
@@ -128,14 +135,19 @@ function render(){
   for(const r of best.rows)chosen.set(r.j,{...best,...r})
   arr.push({...best,rows:best.rows.map(r=>r.html)})
  }
- if(mode)cards=cards.map(make=>make())
- let tip=['已排除 BOSS 掉落，每種材料只推薦一張地圖。先選能收集最多種材料的地點，再補齊單項。全部需求按每件裝備各做一次、每位王各用一次合計。','夜市徒步區3 可收三種娃娃及紅、綠粉圓，再到第 4 區補黃色粉圓。','中級修煉場收木頭和稻草娃娃，一般的藥草田收人蔘水和深山人蔘。','都會廣場西部區域可收帽子、假髮和兔兔耳。','選擇王名查看召喚一次所需的材料。地圖列出掉落材料的怪物與出沒數。','每次增加場數的材料用量如下。副本限 1 至 3 人、250 至 4000 級，每週每帳號上限 15 場。'][tab]
+ if(mode===1)cards=cards.map(make=>make())
+ let tip=['已排除 BOSS 掉落，可切換「單刷地圖」查看每種材料的最高出沒數。先選能收集最多種材料的地點，再補齊單項。全部需求按每件裝備各做一次、每位王各用一次合計。','夜市徒步區3 可收三種娃娃及紅、綠粉圓，再到第 4 區補黃色粉圓。','中級修煉場收木頭和稻草娃娃，一般的藥草田收人蔘水和深山人蔘。','都會廣場西部區域可收帽子、假髮和兔兔耳。','選擇王名查看召喚一次所需的材料。地圖列出掉落材料的怪物與出沒數。','每次增加場數的材料用量如下。副本限 1 至 3 人、250 至 4000 級，每週每帳號上限 15 場。'][tab]
  if(q||$('need').checked)tip='依搜尋和庫存條件顯示材料。出沒數來自新星海圖鑑，掉落機率另見怪物頁面。'
  if(target>=0)tip='<b>'+goals[target][0]+' · '+(tab===4?'召喚一次':'增加場數')+'需 '+goals[target][1]+' 個</b>　'+tip
  $('tip').innerHTML=tip
- $('counts').innerHTML='<h2>'+(mode?'材料庫存 · '+cards.length:'推薦地圖 · '+arr.length)+'</h2><small>'+(mode?'每種材料只列一張推薦圖':'已分配 '+chosen.size+' 種材料')+'</small>'
- if(!mode){
- cards=arr.map(o=>'<article><div class="row"><small>'+o.area+' · '+o.key+'</small><span class="chip '+(!o.score?'warn':'')+'">'+(o.score>1?'同圖 '+o.score+' 種':o.score?(o.unique?'圖鑑僅列此圖':'單項'):'待查')+'</span></div><h3>'+esc(o.place)+(o.alt?' †':'')+'</h3>'+o.rows.join('')+'</article>')
+ $('counts').innerHTML='<h2>'+(mode?'材料庫存 · '+cards.length:'推薦地圖 · '+arr.length)+'</h2><small>'+(mode?'同圖收集與單刷推薦':'已分配 '+chosen.size+' 種材料')+'</small>'
+ if(mode===2){
+  cards=solo.sort((a,b)=>b.n-a.n).map(x=>x.html)
+  $('tip').textContent='每種材料優先列出目標怪物最多的地圖，已排除 BOSS。展開「其他地圖」可查看其餘地點。搜尋地圖時會比較該圖材料的所有採集點。'
+  $('counts').innerHTML='<h2>單刷地圖 · '+solo.length+' 種</h2><small>按出沒數由多到少</small>'
+ }
+ if(mode!==1){
+ if(!mode)cards=arr.map(o=>'<article><div class="row"><small>'+o.area+' · '+o.key+'</small><span class="chip '+(!o.score?'warn':'')+'">'+(o.score>1?'同圖 '+o.score+' 種':o.score?(o.unique?'圖鑑僅列此圖':'單項'):'待查')+'</span></div><h3>'+esc(o.place)+(o.alt?' †':'')+'</h3>'+o.rows.join('')+'</article>')
  if(missing.length)cards.push('<article><h3>未查到掉落地圖</h3>'+missing.join('')+'</article>')
  }
  $('grid').innerHTML=cards.join('')||'沒有符合條件的結果。請調整搜尋或篩選條件。'
