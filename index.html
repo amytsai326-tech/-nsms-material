@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CczCbgV2+RscdNdVNC8EqPY8h0UNGsLahFdocfbd7AE='; style-src 'sha256-NVzjq8lXVhj17/Zd29dpE9ix5ZapQwZPfgTE0Lptjek='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aFICVki99BBYE2c6H0yyNedc8t+MZCLqPpfZUlhNkaQ='; style-src 'sha256-NVzjq8lXVhj17/Zd29dpE9ix5ZapQwZPfgTE0Lptjek='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#282344;font:15px/1.6 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:22px}header{background:#272344;color:#fff4da;border-bottom:5px solid #ffbe53}header>div,.row,nav,.item,.tag{display:flex;align-items:center;gap:12px}header>div,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px)}header small{color:#ffd270;letter-spacing:3px}header img{width:49px;image-rendering:pixelated}button,input{font:inherit;padding:9px 14px;border:1px solid #d7d2cc;color:inherit;background:white;border-radius:11px}button,summary{cursor:pointer;font-weight:650}button:hover{border-color:#6459a2}button[aria-pressed=true]{background:#39335c;color:white}nav{flex-wrap:wrap;gap:7px;margin-bottom:14px}#q{flex:1;min-width:210px}#switch{margin-left:auto}#switch button{border:0;background:transparent;border-radius:0;color:#756e80}#switch [aria-pressed=true]{color:#282344;border-bottom:3px solid #de7436}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;align-items:start}article,aside{border:1px solid #e5ddcf;background:#fffefa;padding:18px;border-radius:17px;box-shadow:0 3px #ece5d9}aside{background:#e3f3ec;margin:14px 0 22px;color:#185849}small,footer{font-size:13px;color:#696477}h3{font-size:19px}img{object-fit:contain;width:36px;height:36px;image-rendering:pixelated}.item{padding:10px 0;border-top:1px dashed #ded9cd;margin-top:9px;line-height:1.45}.item div{flex:1}a{color:#504397;text-underline-offset:3px}b{font-size:16px}.chip{font-size:13px;padding:3px 9px;background:#d8f4ea;color:#12634e;border-radius:9px}.warn{color:#944810;background:#ffedce}.qty{width:96px;padding:5px 7px}strong{color:#ae4821}progress{width:100%;height:9px;accent-color:#219471}footer{margin:26px 0}summary{padding:7px 0}#counts{margin:0 0 12px}h2{font-size:21px}details p{padding:3px 0}label{white-space:nowrap}input[type=checkbox]{accent-color:#39335c} @media(max-width:650px){main,header>div{padding:14px}#q{flex-basis:100%}#switch{margin:0}nav button{padding:7px 10px}header img{width:34px}header .tag{gap:2px}header .tag img:first-child{display:none}}
 #targets:empty{display:none}#targets button{font-size:14px;padding:5px 9px;border-radius:20px}#targets [aria-pressed=true]{background:#167060}#targets img{width:22px;height:22px;vertical-align:middle;margin-right:5px}.use{color:#785024;font-size:14px;font-weight:650}.row>div,.item>div{min-width:0}.item>small{white-space:nowrap}.location{border-top:1px dashed #e5ddcf;padding:9px 0}article h3{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,323px),1fr))}#grid>article:only-child{grid-column:1/-1;max-width:660px;width:100%}.location small{display:block}.chip{white-space:nowrap}.qty{width:86px}aside p{margin-top:5px}#counts small{text-align:right}header img{flex-shrink:0}@media(max-width:520px){h1{font-size:21px}header .tag img{width:28px}#filters button{font-size:14px;padding:7px 9px}#counts h2{font-size:18px}}
@@ -65,14 +65,6 @@ const mats=[
 ['敵對者製作卡', 0, 0, 7, 0, 5, 0, 0, 0],
 ['林波製作卡', 0, 0, 7, 0, 5, 0, 0, 0],
 ['尤徹特製作卡', 0, 0, 0, 0, 5, 0, 0, 0]]
-const owned=mats.map(()=>0)
-try{JSON.parse(localStorage.nsmsMaterialTier2V1||'[]').forEach((v,i)=>{if(i<owned.length&&Number.isSafeInteger(v)&&v>=0)owned[i]=v})}catch{}
-function saveTier(i,v){
- if(i<2)return save(i,v)
- owned[i]=Math.max(0,Math.floor(+v.value)||0)
- try{localStorage.nsmsMaterialTier2V1=JSON.stringify(owned)}catch{}
- render()
-}
 const progressKey='nsmsMaterialFinishedGearV1'
 const crafted=new Set()
 let unsaved=false
@@ -105,14 +97,14 @@ function renderTier(){
   '<b>已製作 '+crafted.size+' / '+gear.length+'</b><small>勾選已做好的裝備，點名稱查看配方</small><div class="gearList">'+
   gear.map((g,i)=>'<div><label><input type="checkbox" data-crafted="'+i+'" aria-label="'+g+'已製作" '+(crafted.has(g)?'checked':'')+'></label>'+btn(g,i,target,'selectGoal')+'</div>').join('')+'</div>'
  $('tip').textContent=(target<0?'合計只算未完成的裝備，取消勾選即可加回。':gear[target]+(crafted.has(gear[target])?' 已製作，以下配方不計入合計。':' 尚未製作，以下為單件配方。'))+
- '勾選不會扣除庫存。'+(unsaved?'瀏覽器無法儲存進度，重新整理後可能遺失。':'進度和庫存在此瀏覽器保存，共用裝置請使用不同瀏覽器設定檔。')
+ (unsaved?'瀏覽器無法儲存進度，重新整理後可能遺失。':'製作進度在此瀏覽器保存，共用裝置請使用不同瀏覽器設定檔。')
  let cards=[]
  mats.forEach(([name,...a],i)=>{
  if(target<0)a=a.map((n,k)=>crafted.has(gear[k])?0:n)
- const total=target<0?a.reduce((x,y)=>x+y):a[target],v=i<2?stock[i]:owned[i],left=Math.max(0,total-v)
+ const total=target<0?a.reduce((x,y)=>x+y):a[target]
  const parts=gear.map((g,k)=>a[k]&&(target<0||target===k)?g+' - '+num(a[k]):'').filter(Boolean)
- if(!total||(!left&&$('need').checked)||!norm([name,...parts].join('')).includes(norm($('q').value)))return
- cards.push('<article><div class="row"><h3>'+name+'</h3><b>需求 '+num(total)+'</b></div><div class="row location"><label>持有 <input class="qty" type="number" min="0" value="'+v+'" data-tier="'+i+'"></label><strong>'+(left?'尚缺 '+num(left):'已備齊')+'</strong></div><small>'+parts.join('<br>')+'</small></article>')
+ if(!total||!norm([name,...parts].join('')).includes(norm($('q').value)))return
+ cards.push('<article><div class="row"><h3>'+name+'</h3><b>需求 '+num(total)+'</b></div><small class="location">'+parts.join('<br>')+'</small></article>')
  })
  $('counts').innerHTML='<h2>二階材料 · '+cards.length+' 種</h2>'
  $('grid').innerHTML=cards.join('')||(target<0&&crafted.size===gear.length?'二階裝備已全部製作完成！':'沒有符合條件的材料')
@@ -121,6 +113,7 @@ function renderTier(){
 function render(){
  $('filters').innerHTML=[...eq,'二階裝備'].map((v,i)=>btn(v,i,tab,'choose')).join('')
  $('q').placeholder=tab===5?'搜尋二階材料或裝備':'搜尋王名、材料、怪物或地圖 ID'
+ $('need').parentElement.hidden=tab===5
  document.querySelector('footer').hidden=tab===5
  if(tab===5)return renderTier()
  $('switch').innerHTML=['推薦地圖','材料庫存','最佳單刷地圖'].map((v,i)=>btn(v,i,mode,'view')).join('')
@@ -204,7 +197,7 @@ document.addEventListener('change',e=>{
  const el=e.target
  if(el.matches('input[data-crafted]'))return markCrafted(Number(el.dataset.crafted),el.checked)
  if(el.matches('input[data-stock]'))save(Number(el.dataset.stock),el)
- if(el.matches('input[data-tier]'))saveTier(Number(el.dataset.tier),el)
+
 })
 $('art').innerHTML=[5,0,6].map(img).join('')
 $('q').oninput=$('need').onchange=render;if(location.hash==='#tier2')choose(5);else render()
