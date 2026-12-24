@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IZWrU1dHBNz9s8KB8En5wgAEbDoiFG4Wn/nevisZliU='; style-src 'sha256-NVzjq8lXVhj17/Zd29dpE9ix5ZapQwZPfgTE0Lptjek='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Upa3U9kl1mFOFVfzCFIv67bCk8A9ksXbyVPs3Gnti/s='; style-src 'sha256-W8+1v9nBomQ6sGVzIpU+607jjFfA5JDm7t7G8oZvKI0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#282344;font:15px/1.6 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:22px}header{background:#272344;color:#fff4da;border-bottom:5px solid #ffbe53}header>div,.row,nav,.item,.tag{display:flex;align-items:center;gap:12px}header>div,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px)}header small{color:#ffd270;letter-spacing:3px}header img{width:49px;image-rendering:pixelated}button,input{font:inherit;padding:9px 14px;border:1px solid #d7d2cc;color:inherit;background:white;border-radius:11px}button,summary{cursor:pointer;font-weight:650}button:hover{border-color:#6459a2}button[aria-pressed=true]{background:#39335c;color:white}nav{flex-wrap:wrap;gap:7px;margin-bottom:14px}#q{flex:1;min-width:210px}#switch{margin-left:auto}#switch button{border:0;background:transparent;border-radius:0;color:#756e80}#switch [aria-pressed=true]{color:#282344;border-bottom:3px solid #de7436}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;align-items:start}article,aside{border:1px solid #e5ddcf;background:#fffefa;padding:18px;border-radius:17px;box-shadow:0 3px #ece5d9}aside{background:#e3f3ec;margin:14px 0 22px;color:#185849}small,footer{font-size:13px;color:#696477}h3{font-size:19px}img{object-fit:contain;width:36px;height:36px;image-rendering:pixelated}.item{padding:10px 0;border-top:1px dashed #ded9cd;margin-top:9px;line-height:1.45}.item div{flex:1}a{color:#504397;text-underline-offset:3px}b{font-size:16px}.chip{font-size:13px;padding:3px 9px;background:#d8f4ea;color:#12634e;border-radius:9px}.warn{color:#944810;background:#ffedce}.qty{width:96px;padding:5px 7px}strong{color:#ae4821}progress{width:100%;height:9px;accent-color:#219471}footer{margin:26px 0}summary{padding:7px 0}#counts{margin:0 0 12px}h2{font-size:21px}details p{padding:3px 0}label{white-space:nowrap}input[type=checkbox]{accent-color:#39335c} @media(max-width:650px){main,header>div{padding:14px}#q{flex-basis:100%}#switch{margin:0}nav button{padding:7px 10px}header img{width:34px}header .tag{gap:2px}header .tag img:first-child{display:none}}
 #targets:empty{display:none}#targets button{font-size:14px;padding:5px 9px;border-radius:20px}#targets [aria-pressed=true]{background:#167060}#targets img{width:22px;height:22px;vertical-align:middle;margin-right:5px}.use{color:#785024;font-size:14px;font-weight:650}.row>div,.item>div{min-width:0}.item>small{white-space:nowrap}.location{border-top:1px dashed #e5ddcf;padding:9px 0}article h3{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,323px),1fr))}#grid>article:only-child{grid-column:1/-1;max-width:660px;width:100%}.location small{display:block}.chip{white-space:nowrap}.qty{width:86px}aside p{margin-top:5px}#counts small{text-align:right}header img{flex-shrink:0}@media(max-width:520px){h1{font-size:21px}header .tag img{width:28px}#filters button{font-size:14px;padding:7px 9px}#counts h2{font-size:18px}}
@@ -13,6 +13,7 @@
 #targets .gearList button[aria-pressed=true]{background:#167060}
 #targets .gearList button:hover{ text-decoration:underline }
 @media(max-width:380px){#targets .gearList{grid-template-columns:repeat(2,minmax(0,1fr))}#targets .gearList button{font-size:13px}.gearList label{width:29px}}
+.ready{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;cursor:pointer;color:#514563}.ready input{width:20px;height:20px;accent-color:#167060}.ready:has(:checked){color:#167060;font-weight:700}
 </style>
 <header><div><section><small>裝備、召喚與勳章材料地圖</small><h1>春光私服普龍宮</h1></section><div class="tag" id="art"></div></div></header>
 <main><nav id="filters"></nav><nav><input id="q" type="search" placeholder="搜尋王名、材料、怪物或地圖 ID" aria-label="搜尋"><label><input type="checkbox" id="need">只看尚缺</label><div id="switch"></div></nav>
@@ -28,6 +29,16 @@ let tab=0,mode=0,target=-1
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const stock=D.map(()=>0)
 try{JSON.parse(localStorage.nsmsMaterialStockV1||'[]').forEach((v,i)=>{if(i<D.length&&Number.isSafeInteger(v)&&v>=0)stock[i]=v})}catch{}
+const medalKey='nsmsSantaReadyV1'
+let ready=new Set(),saveError=false
+try{ready=new Set(JSON.parse(localStorage.getItem(medalKey)||'[]'))}catch{}
+function toggleReady(j,checked){
+ if(checked)ready.add(D[j][2])
+ else ready.delete(D[j][2])
+ try{localStorage.setItem(medalKey,JSON.stringify([...ready]));saveError=false}catch{saveError=true}
+ render()
+ document.querySelector('[data-ready="'+j+'"]')?.focus({preventScroll:true})
+}
 const norm=v=>String(v).toLowerCase().replaceAll('台','臺').replace(/\s/g,'').replaceAll('蔘','參').replaceAll('兇','凶')
 const item=j=>link('items',j<2?0:D[j][2],D[j][0]),mob=m=>link('mobs',m[0],m[1])
 function btn(label,val,cur,fn){return '<button aria-pressed="'+(val===cur)+'" data-action="'+fn+'" data-value="'+val+'">'+label+'</button>'}
@@ -166,10 +177,12 @@ function render(){
   const found=match(name,id,j===17?'搞怪CD':j===1?'錢袋':j>=2&&j<=7?'不夜城':j>=16&&j<=20?'101大道':'')||ms.some(m=>match(m[0],m[1])||m[3].some(([p,k,a])=>match(p,k,a)))
   if(!found)goalsHere=goalsHere.filter(([title,n,x,t])=>match(title,t===7?'聖誕老人勳章':eq[t],(t===4?'召喚':'')+title))
   if(!goalsHere.length)return
-  const pending=goalsHere.every(g=>g[4]),amount=goalsHere.reduce((a,g)=>a+(g[4]&&!pending?0:g[1]),0),left=Math.max(0,amount-stock[j])
+  const isMedal=medalItems.includes(D[j]),marked=isMedal&&ready.has(id)
+  const pending=goalsHere.every(g=>g[4]),amount=goalsHere.reduce((a,g)=>a+(g[4]&&!pending?0:g[1]),0),left=marked?0:Math.max(0,amount-stock[j])
   if($('need').checked&&!left&&!pending)return
   const note=goalsHere.map(([title,n,x,t,w])=>t===7?(tab===7?'需求':title+' · 需求')+' '+num(n)+' 個':title+' × '+num(n)+(w?'（待確認）':'')).join('、')
-  const use='<div class="use">'+note+'</div>',title='<div class="tag">'+img(j)+'<b>'+item(j)+'</b></div>'
+  const check=isMedal?'<label class="ready"><input type="checkbox" data-ready="'+j+'" aria-label="'+name+'已足量" '+(marked||!left?'checked ':'')+(!marked&&!left?'disabled ':'')+'> 已足量</label>'+(!marked&&!left?'<small>依持有量勾選</small>':''):''
+  const use=check+'<div class="use">'+note+'</div>',title='<div class="tag">'+img(j)+'<b>'+item(j)+'</b></div>'
   const suffix=pending?'待確認':left?'缺 '+num(left):'已備齊'
   const spots=ms.flatMap(m=>m[3].map(([place,key,area,n,alt])=>({place,key,area,n:Number(n),alt,m})))
     .sort((a,b)=>Number(a.m[2])-Number(b.m[2])||b.n-a.n)
@@ -190,7 +203,7 @@ function render(){
   cards.push(()=>{
    const r=chosen.get(j)
    const details=r?spot(r)+stage+hint(r.key):''
-   return '<article>'+title+use+(pending?'<p>下方為相似材料的候選地圖，暫不扣庫存。</p>':'<div class="row"><label>持有 <input class="qty" aria-label="'+name+'持有量" type="number" min="0" value="'+stock[j]+'" data-stock="'+j+'"></label><small>需求 '+num(amount)+'</small></div><progress max="'+amount+'" value="'+stock[j]+'"></progress><strong>'+suffix+'</strong>')+(details||'<p>未查到掉落地圖</p>')+'</article>'
+   return '<article>'+title+use+(pending?'<p>下方為相似材料的候選地圖，暫不扣庫存。</p>':'<div class="row"><label>持有 <input class="qty" aria-label="'+name+'持有量" type="number" min="0" '+(marked?'disabled ':'')+'value="'+(marked?amount:stock[j])+'" data-stock="'+j+'"></label><small>需求 '+num(amount)+'</small></div><progress max="'+amount+'" value="'+(marked?amount:stock[j])+'"></progress><strong>'+suffix+'</strong>')+(details||'<p>未查到掉落地圖</p>')+'</article>'
   })
  })
  // Each material gets one location. Prefer verified drops over leads.
@@ -223,11 +236,17 @@ function render(){
   $('tip').textContent='每種材料優先列出目標怪物最多的地圖，已排除 BOSS。展開「其他地圖」可查看其餘地點。搜尋地圖時會比較該圖材料的所有採集點。'
   $('counts').innerHTML='<h2>最佳單刷地圖 · '+solo.length+' 種</h2><small>按出沒數由多到少</small>'
  }
+ if(tab===7){
+  const done=medalItems.filter(row=>ready.has(row[2])||stock[D.indexOf(row)]>=10000).length
+  $('counts').querySelector('small').textContent='已足量 '+done+' / '+medalItems.length
+  $('tip').textContent+=' 勾選「已足量」後可用「只看尚缺」篩選。進度保存在此瀏覽器。'
+ }
+ if(saveError)$('tip').textContent+=' 無法儲存勾選進度。'
  if(mode!==1){
  if(!mode)cards=arr.map(o=>'<article><div class="row"><small>'+o.area+' · '+o.key+(tab===7?' · 目標怪物 '+o.count+' 隻':'')+'</small><span class="chip '+(!o.score?'warn':'')+'">'+(o.score>1?'同圖 '+o.score+' 種':o.score?(o.unique?'圖鑑僅列此圖':'單項'):'待查')+'</span></div><h3>'+esc(o.place)+(o.alt?' †':'')+'</h3>'+o.rows.join('')+'</article>')
  if(missing.length)cards.push('<article><h3>未查到掉落地圖</h3>'+missing.join('')+'</article>')
  }
- $('grid').innerHTML=cards.join('')||'沒有符合條件的結果。請調整搜尋或篩選條件。'
+ $('grid').innerHTML=cards.join('')||(tab===7&&!q&&$('need').checked?'勳章材料已全部收齊！':'沒有符合條件的結果。請調整搜尋或篩選條件。')
 }
 function save(j,el){stock[j]=Math.max(0,Math.floor(+el.value)||0);try{localStorage.nsmsMaterialStockV1=JSON.stringify(stock)}catch{}render()}
 document.addEventListener('click',e=>{
@@ -238,6 +257,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('change',e=>{
  const el=e.target
+ if(el.matches('input[data-ready]'))return toggleReady(Number(el.dataset.ready),el.checked)
  if(el.matches('input[data-crafted]'))return markCrafted(Number(el.dataset.crafted),el.checked)
  if(el.matches('input[data-stock]'))save(Number(el.dataset.stock),el)
 
