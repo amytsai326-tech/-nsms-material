@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/y1Cps58pgsmFMg+cOrfeSE4YkXp2Uww6j7x4MQ2A4='; style-src 'sha256-W8+1v9nBomQ6sGVzIpU+607jjFfA5JDm7t7G8oZvKI0='; img-src data:; connect-src 'self' https://nsms-santa-326.amytsai17.chatgpt.site; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IwRHApXbveZo8Tg7fk0+Rc+NXdQL2Dqfuf3fmP/zRgo='; style-src 'sha256-W8+1v9nBomQ6sGVzIpU+607jjFfA5JDm7t7G8oZvKI0='; img-src data:; connect-src 'self' https://nsms-santa-326.amytsai17.chatgpt.site; base-uri 'none'; form-action 'none'"><title>春光私服普龍宮</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#282344;font:15px/1.6 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:22px}header{background:#272344;color:#fff4da;border-bottom:5px solid #ffbe53}header>div,.row,nav,.item,.tag{display:flex;align-items:center;gap:12px}header>div,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px)}header small{color:#ffd270;letter-spacing:3px}header img{width:49px;image-rendering:pixelated}button,input{font:inherit;padding:9px 14px;border:1px solid #d7d2cc;color:inherit;background:white;border-radius:11px}button,summary{cursor:pointer;font-weight:650}button:hover{border-color:#6459a2}button[aria-pressed=true]{background:#39335c;color:white}nav{flex-wrap:wrap;gap:7px;margin-bottom:14px}#q{flex:1;min-width:210px}#switch{margin-left:auto}#switch button{border:0;background:transparent;border-radius:0;color:#756e80}#switch [aria-pressed=true]{color:#282344;border-bottom:3px solid #de7436}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;align-items:start}article,aside{border:1px solid #e5ddcf;background:#fffefa;padding:18px;border-radius:17px;box-shadow:0 3px #ece5d9}aside{background:#e3f3ec;margin:14px 0 22px;color:#185849}small,footer{font-size:13px;color:#696477}h3{font-size:19px}img{object-fit:contain;width:36px;height:36px;image-rendering:pixelated}.item{padding:10px 0;border-top:1px dashed #ded9cd;margin-top:9px;line-height:1.45}.item div{flex:1}a{color:#504397;text-underline-offset:3px}b{font-size:16px}.chip{font-size:13px;padding:3px 9px;background:#d8f4ea;color:#12634e;border-radius:9px}.warn{color:#944810;background:#ffedce}.qty{width:96px;padding:5px 7px}strong{color:#ae4821}progress{width:100%;height:9px;accent-color:#219471}footer{margin:26px 0}summary{padding:7px 0}#counts{margin:0 0 12px}h2{font-size:21px}details p{padding:3px 0}label{white-space:nowrap}input[type=checkbox]{accent-color:#39335c} @media(max-width:650px){main,header>div{padding:14px}#q{flex-basis:100%}#switch{margin:0}nav button{padding:7px 10px}header img{width:34px}header .tag{gap:2px}header .tag img:first-child{display:none}}
 #targets:empty{display:none}#targets button{font-size:14px;padding:5px 9px;border-radius:20px}#targets [aria-pressed=true]{background:#167060}#targets img{width:22px;height:22px;vertical-align:middle;margin-right:5px}.use{color:#785024;font-size:14px;font-weight:650}.row>div,.item>div{min-width:0}.item>small{white-space:nowrap}.location{border-top:1px dashed #e5ddcf;padding:9px 0}article h3{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,323px),1fr))}#grid>article:only-child{grid-column:1/-1;max-width:660px;width:100%}.location small{display:block}.chip{white-space:nowrap}.qty{width:86px}aside p{margin-top:5px}#counts small{text-align:right}header img{flex-shrink:0}@media(max-width:520px){h1{font-size:21px}header .tag img{width:28px}#filters button{font-size:14px;padding:7px 9px}#counts h2{font-size:18px}}
@@ -29,6 +29,7 @@ let tab=0,mode=0,target=-1
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const stock=D.map(()=>0)
 try{JSON.parse(localStorage.nsmsMaterialStockV1||'[]').forEach((v,i)=>{if(i<D.length&&Number.isSafeInteger(v)&&v>=0)stock[i]=v})}catch{}
+let gaps=new Map()
 let ready=new Set(),loaded=false,busy=false,reading=false,epoch=0,statusText='正在讀取全隊進度…'
 async function sync(change){
  if(busy||(!change&&reading))return
@@ -38,12 +39,14 @@ async function sync(change){
  const before=statusText
  if(change){statusText='正在儲存…';render()}
  try{
-  const res=await fetch('https://nsms-santa-326.amytsai17.chatgpt.site/progress',{cache:'no-store',signal:AbortSignal.timeout(10000),...(change?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(change)}:{})})
+  const res=await fetch('https://nsms-santa-326.amytsai17.chatgpt.site/progress?counts=1',{cache:'no-store',signal:AbortSignal.timeout(10000),...(change?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(change)}:{})})
   if(!res.ok)throw Error()
-  const ids=await res.json()
+  const rows=await res.json()
+  if(!change&&document.activeElement?.matches("[data-gap],.gap button"))return
+  const ids=rows.filter(r=>r.done).map(r=>r.id)
   if(!Array.isArray(ids)||seq!==epoch)return
-  const changed=ids.length!==ready.size||ids.some(id=>!ready.has(id))
-  ready=new Set(ids);loaded=true
+  const changed=rows.some(r=>gaps.get(r.id)!==r.remaining)||ids.length!==ready.size||ids.some(id=>!ready.has(id))
+  gaps=new Map(rows.map(r=>[r.id,r.remaining]));ready=new Set(ids);loaded=true
   statusText='勳章進度已同步 · 每 8 秒更新'
   if(!changed&&!change&&before===statusText)return
  }catch{
@@ -60,6 +63,14 @@ function toggleReady(j,done){
  if(!loaded||busy||!medalItems.includes(D[j]))return
  sync({id:D[j][2],done})
 }
+
+document.addEventListener('submit',e=>{
+ if(!e.target.matches('.gap'))return
+ e.preventDefault()
+ const input=e.target.querySelector('[data-gap]'),remaining=input.valueAsNumber
+ if(!loaded||busy||!input.checkValidity()||!Number.isInteger(remaining))return
+ sync({id:Number(input.dataset.gap),remaining,done:remaining===0})
+})
 const norm=v=>String(v).toLowerCase().replaceAll('台','臺').replace(/\s/g,'').replaceAll('蔘','參').replaceAll('兇','凶')
 const item=j=>link('items',j<2?0:D[j][2],D[j][0]),mob=m=>link('mobs',m[0],m[1])
 function btn(label,val,cur,fn){return '<button aria-pressed="'+(val===cur)+'" data-action="'+fn+'" data-value="'+val+'">'+label+'</button>'}
@@ -199,11 +210,12 @@ function render(){
   if(!found)goalsHere=goalsHere.filter(([title,n,x,t])=>match(title,t===7?'聖誕老人勳章':eq[t],(t===4?'召喚':'')+title))
   if(!goalsHere.length)return
   const isMedal=medalItems.includes(D[j]),marked=isMedal&&ready.has(id)
-  const pending=goalsHere.every(g=>g[4]),amount=goalsHere.reduce((a,g)=>a+(g[4]&&!pending?0:g[1]),0),left=marked?0:isMedal?amount:Math.max(0,amount-stock[j])
+  const pending=goalsHere.every(g=>g[4]),amount=goalsHere.reduce((a,g)=>a+(g[4]&&!pending?0:g[1]),0),left=marked?0:isMedal?(gaps.get(id)??amount):Math.max(0,amount-stock[j])
   if($('need').checked&&!left&&!pending)return
   const note=goalsHere.map(([title,n,x,t,w])=>t===7?(tab===7?'需求':title+' · 需求')+' '+num(n)+' 個':title+' × '+num(n)+(w?'（待確認）':'')).join('、')
   const check=isMedal?'<label class="ready"><input type="checkbox" data-ready="'+j+'" aria-label="'+name+'已足量" '+(marked||!left?'checked ':'')+(!loaded||busy?'disabled ':'')+'> 已足量</label>'+(!marked&&!left?'<small>依持有量勾選</small>':''):''
-  const use=check+'<div class="use">'+note+'</div>',title='<div class="tag">'+img(j)+'<b>'+item(j)+'</b></div>'
+  const gap=isMedal?'<form class="gap"><label>尚缺 <input aria-label="'+name+'尚缺" class="qty" type="number" inputmode="numeric" required min="0" max="10000" step="1" data-gap="'+id+'" value="'+(loaded?left:'')+'" '+(!loaded||busy?'disabled':'')+'></label> <button type="submit" '+(!loaded||busy?'disabled':'')+'>儲存</button></form>':''
+  const use=check+gap+'<div class="use">'+note+'</div>',title='<div class="tag">'+img(j)+'<b>'+item(j)+'</b></div>'
   const suffix=isMedal&&!loaded?'等待同步':pending?'待確認':left?'缺 '+num(left):'已備齊'
   const spots=ms.flatMap(m=>m[3].map(([place,key,area,n,alt])=>({place,key,area,n:Number(n),alt,m})))
     .sort((a,b)=>Number(a.m[2])-Number(b.m[2])||b.n-a.n)
@@ -274,7 +286,7 @@ function render(){
   if(mode!==0)$('tip').textContent='每種材料需 10,000 個。各自選出掉落該材料的怪物最多的地圖，已排除 BOSS。同一張地圖上的不同怪物分開計算。'
   const done=medalItems.filter(row=>ready.has(row[2])).length
   $('counts').querySelector('small').textContent=(!loaded?'同步中':'已足量 '+done)+' / '+medalItems.length
-  $('tip').textContent+=' 勾選「已足量」後可用「只看尚缺」篩選。全隊共用，任何人都可勾選或取消。'
+  $('tip').textContent+=' 勾選「已足量」後可用「只看尚缺」篩選。輸入尚缺數量後按「儲存」，全隊同步。填 0 會自動勾選已足量。'
  }
  if(tab===7||tab===0)$('tip').textContent+=' '+statusText
  if(mode!==1){
